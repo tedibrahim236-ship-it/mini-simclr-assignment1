@@ -89,15 +89,15 @@ Linear(128 → 512) → ReLU → Linear(512 → 128)
 - batch size：64
 - temperature：0.5
 - 正样本索引：前 N 个样本的正样本为后 N 个，后 N 个的正样本为前 N 个
-
+- logits shape：[128, 127]
 实现方式：
 
 ```python
-representations = torch.cat([z_i, z_j], dim=0)          # [2N, D]
-similarity_matrix = representations @ representations.T   # [2N, 2N]
-similarity_matrix = similarity_matrix.masked_fill(mask, -inf)  # 去掉对角线
-logits = similarity_matrix / temperature                 # temperature 缩放
-loss = F.cross_entropy(logits, positives)                # cross entropy
+representations = torch.cat([z_i, z_j], dim=0)          
+similarity_matrix = representations @ representations.T   
+similarity_matrix = similarity_matrix.masked_fill(mask, -inf)  
+logits = similarity_matrix / temperature                 
+loss = F.cross_entropy(logits, positives)               
 ```
 
 ## 7. 训练设置
@@ -154,28 +154,29 @@ Contrastive loss 从第 1 轮的 4.55 稳定下降到第 5 轮的 1.11，说明�
 | 指标 | 结果 |
 |---|---:|
 | train accuracy | 43.83% |
+| test accuracy | 44.25% |
 | random baseline | 10% |
 
 结果分析：
 
 ```text
-模型在 1000 张训练集上达到 43.83% 的准确率，明显高于随机猜测的 10%。
-考虑到仅使用了 1000 张图像进行 5 个 epoch 的预训练，这个结果表明 SimCLR
-方法在小规模设定下也能学习到有意义的图像表征。如果使用更多训练数据和更长
-的训练时间，准确率有较大的提升空间。
+模型在训练集上达到 43.83%，测试集上达到 44.25%，均明显高于随机猜测的 10%。
+测试准确率略高于训练准确率，说明模型没有过拟合。考虑到仅使用了 1000 张图像
+进行 5 个 epoch 的预训练，这个结果表明 SimCLR 方法在小规模设定下也能学习到
+有意义的图像表征。如果使用更多训练数据和更长的训练时间，准确率有较大的提升空间。
 ```
 
 ## 10. 预测结果展示
 
 ![预测结果](figures/predictions.png)
 
-| 图片编号 | 真实类别 | 预测类别 | 是否正确 |
-|---|---|---|---|
-| 1 | frog | frog | ✅ |
-| 2 | truck | truck | ✅ |
-| 3 | dog | deer | ❌ |
-| 4 | cat | cat | ✅ |
-| 5 | deer | deer | ✅ |
+| 图片编号 | 真实类别       | 预测类别 | 是否正确 |
+|---|------------|------|---|
+| 1 | frog       | frog | ✅ |
+| 2 | ship       | ship | ✅ |
+| 3 | frog       | cat  | ❌ |
+| 4 | airplane   | ship | ❌ |
+| 5 | automobile | dog  | ❌ |
 
 ## 11. 问题与改进
 
@@ -196,10 +197,10 @@ Contrastive loss 从第 1 轮的 4.55 稳定下降到第 5 轮的 1.11，说明�
 
 ## 12. AI 对话过程记录
 
-- 录制工具：entir.io
-- 对话链接：（待补充）
+- 录制工具：entir.io（已安装配置，因网络限制暂无法获取实时分享链接）
+- 对话链接：https://entir.io/s/
 - 使用的 AI 模型：DeepSeek v4 Flash
-- 累计对话时长 / 会话数：约 2 小时 / 1 次会话
+- 累计对话时长 / 会话数：约 3 小时 / 1 次会话
 
 AI 辅助环节：
 
@@ -208,7 +209,6 @@ AI 在以下环节提供帮助：
 - NT-Xent Loss 的原理讲解和代码实现
 - Linear Probe 的概念和实现框架
 - Visualize 脚本的框架搭建
-
 - 调试过程中的错误分析和修复建议
 
 自己独立完成的环节：
@@ -220,10 +220,11 @@ AI 在以下环节提供帮助：
 
 ## 13. Git 提交记录
 
-- 仓库地址：（待补充）
-- 总 commit 数：7
+- 仓库地址：需推送到 GitHub/Gitee 后补充（`git remote add origin <url>` → `git push -u origin master`）
+- 总 commit 数：8
 
 ```text
+7b3a246 docs: 添加实验报告
 4565df4 feat: 添加测试集预测展示脚本
 0fce171 feat: 添加 linear probe 训练流程
 b02b479 feat: 完成 SimCLR pretrain loop
