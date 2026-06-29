@@ -18,6 +18,10 @@ class SmallCNN(nn.Module):
         self.relu = nn.ReLU(inplace=True)
         self.flatten = nn.Flatten()
         self.linear = nn.Linear(4*4*128,outputdim)
+
+        self.project1 = nn.Linear(outputdim, 512)
+        self.project2 = nn.Linear(512, 128)
+
     def forward(self,x):
 
         x = self.Conv2d1(x)
@@ -37,6 +41,10 @@ class SmallCNN(nn.Module):
 
         x = self.flatten(x)
         x = self.linear(x)
+
+        x = self.project1(x)
+        x = self.relu(x)
+        x = self.project2(x)
 
         return x
 
