@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python code/dataset.py)",
+      "Bash(python -c ' *)"
+    ]
+  }
+}
