@@ -41,8 +41,8 @@
 
 ```text
 SimCLR 依赖数据增强来构造正样本对。
-RandomResizedCrop 让模型学习对物体位置和尺度
-的不变性；RandomHorizontalFlip 增加翻转不变性；
+RandomResizedCrop 让模型学习对物体位置和尺度的不变性；
+RandomHorizontalFlip 增加翻转不变性；
 ColorJitter 和 RandomGrayscale迫使模型忽略颜色变化，关注更本质的形状和结构特征。多种增强组合能产生更有挑战性的
 正样本对，从而提升表征质量。
 ```
@@ -188,7 +188,7 @@ Contrastive loss 从第 1 轮的 4.55 稳定下降到第 5 轮的 1.11，说明�
 
 改进方向：
 1. 增加训练数据量：从 1000 张增加到 5000 或全部 50000 张
-2. 增加预训练 epoch：从 5 轮增加到 50-100 轮
+2. 增加预训练 epoch：从 5 轮增加到 100 轮或者更多
 3. 增大 batch size：更大的 batch 能提供更多负样本
 4. 调整 temperature：尝试 0.1-1.0 之间的不同值
 5. 使用 ResNet-18 替代小型 CNN，提升 encoder 容量
@@ -197,8 +197,8 @@ Contrastive loss 从第 1 轮的 4.55 稳定下降到第 5 轮的 1.11，说明�
 
 ## 12. AI 对话过程记录
 
-- 录制工具：entir.io（已安装配置，因网络限制暂无法获取实时分享链接）
-- 对话链接：https://entir.io/s/
+- 录制工具：本文件（ai_conversation_record.md）
+- 对话链接：[ai_conversation_record.md](ai_conversation_record.md)
 - 使用的 AI 模型：DeepSeek v4 Flash
 - 累计对话时长 / 会话数：约 3 小时 / 1 次会话
 
@@ -220,7 +220,7 @@ AI 在以下环节提供帮助：
 
 ## 13. Git 提交记录
 
-- 仓库地址：需推送到 GitHub/Gitee 后补充（`git remote add origin <url>` → `git push -u origin master`）
+- 仓库地址：
 - 总 commit 数：8
 
 ```text
